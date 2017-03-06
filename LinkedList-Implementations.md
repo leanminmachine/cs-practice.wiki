@@ -3,19 +3,19 @@ Basic operations:
 
 1. addFront
 
-    public void addFirst(E item) {
+        public void addFirst(E item) {
         head = new ListNode<E>(item, head, tail); // point head to the new node created at front
         num_nodes++; // increase number of nodes 
         if (num_nodes == 1) {
     		tail = head;
     	}
-    }
+        }
 
 
 2. addLast
 
 
-    public void addLast(E item) {
+        public void addLast(E item) {
     	if (head != null) { // if the list is not empty
     		tail.setNext(new ListNode<E>(item)); // set the current tail to point to a new listnode item
     		tail = tail.getNext(); // the new tail is the next element
@@ -26,7 +26,7 @@ Basic operations:
     		head = tail;
     		num_nodes++;
     	}
-    }
+        }
 
 
 3. addToIndex (add item to k-th position)
