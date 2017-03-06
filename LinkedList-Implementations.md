@@ -28,7 +28,7 @@ Basic operations:
     	
     	// point temp1 to newNode
     	temp1.next = newNode;
-    }
+        }
 
 
 4. addAfter (ListNode<E> curr, E item) 
