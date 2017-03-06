@@ -5,10 +5,10 @@ Basic operations:
 
 2. addLast
 
-3. addToIndex
+3. addToIndex (add item to k-th position)
 
-// Add item to k-th position of list
-    public void addToIdx (E item, int k) {
+
+        public void addToIdx (E item, int k) {
     	ListNode<E> temp1 = head;
     	
     	// traverse through the linkedlist until the right index is found
