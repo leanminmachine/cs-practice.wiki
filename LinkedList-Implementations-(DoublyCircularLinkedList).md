@@ -91,4 +91,42 @@ Basic operations:
 
 * Delete
 * Search
+
+1. getNodeAt(int index) - Returns a node object at the index 
+
+       // getNodeAt(index)
+       // Pre: A linked list has been initialised  
+       // Post: Returns a node object at the index entered
+       public ListNode<E> getNodeAt(int index) {
+    	ListNode<E> curr = head;
+    	
+    	while (--index != 0) {
+    		curr = curr.next;
+    	}
+    	
+    	return curr;
+        }
+
+2. whereIs(String string) - Search/Traverse through the linkedlist. Returns the index of a match, if there is no match, it returns -1. 
+
+
+      // Remember to manipulate the index if the list is one-based! 
+      public int whereIs (String string) {
+    	ListNode<E> curr = head;
+    	
+    	for (int i = 1; i <= num_nodes; i++) {
+    		// need to check if curr matches the string
+    		Player currPlayer = (Player) curr.getElement();
+    		if (currPlayer.getName().equals(string)) {
+    			return i; 
+    		}
+    		
+    		curr = curr.next;
+    	}
+    	
+    	// not found
+    	return -1;
+        }
+
+
 * Special 
