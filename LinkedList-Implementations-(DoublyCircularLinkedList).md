@@ -90,6 +90,65 @@ Basic operations:
 
 
 * Delete
+
+1. removeFirst(): Removes the head node 
+
+      // Removes the first Node
+      // Need to conduct reassignment of head
+      public ListNode<E> removeFirst () throws NoSuchElementException {
+		ListNode<E> remover;
+		
+		if (head == null) { // an empty list
+			throw new NoSuchElementException("Can't remove from empty list");
+		} else {
+			remover = head;
+			head = head.next; // the reassignment of head to its next element
+			head.setPrev(tail);
+			tail.setNext(head);
+			num_nodes--;
+		}
+    	return remover;
+    }
+
+
+2. removeAt(int index): Removes node at a particular index 
+
+      // Remove node at a particular index
+      public ListNode<E> removeAt(int index) throws NoSuchElementException {
+      ListNode<E> remover = head;
+    	
+    	if (head == null) { // an empty list
+			throw new NoSuchElementException("Can't remove from empty list");
+		} else { 
+			while (--index != 0) {
+				remover = remover.next;
+			}
+			// the remover node now will be the node to remove
+			// 2 main cases: removal of head/tail; or removal of other nodes 
+			// 1) Deletion of a node that is not head/tail
+			// fixing the next pointer 
+			if (remover != head) {
+				remover.prev.next = remover.next;
+			} else { // removal of a head 
+				head = remover.next;
+				// updatee the prev pointer
+				head.setPrev(tail);
+				tail.setNext(head);
+			}	
+			// fixing the prev pointer
+			if (remover != tail) {
+				remover.next.prev = remover.prev;
+			} else { // removal of a tail
+				tail = remover.prev;
+				// update the previous and next pointers
+				tail.setNext(head);
+				head.setPrev(tail);
+			}
+		}
+    	return remover;
+     }
+
+
 * Search
 
 1. getNodeAt(int index) - Returns a node object at the index 
