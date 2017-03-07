@@ -110,10 +110,9 @@ Basic operations:
 2. whereIs(String string) - Search/Traverse through the linkedlist. Returns the index of a match, if there is no match, it returns -1. 
 
 
-      // Remember to manipulate the index if the list is one-based! 
-      public int whereIs (String string) {
+        // Remember to manipulate the index if the list is one-based! 
+        public int whereIs (String string) {
     	ListNode<E> curr = head;
-    	
     	for (int i = 1; i <= num_nodes; i++) {
     		// need to check if curr matches the string
     		Player currPlayer = (Player) curr.getElement();
