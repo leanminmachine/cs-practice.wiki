@@ -93,9 +93,9 @@ Basic operations:
 
 1. removeFirst(): Removes the head node 
 
-      // Removes the first Node
-      // Need to conduct reassignment of head
-      public ListNode<E> removeFirst () throws NoSuchElementException {
+        // Removes the first Node
+        // Need to conduct reassignment of head
+        public ListNode<E> removeFirst () throws NoSuchElementException {
 		ListNode<E> remover;
 		
 		if (head == null) { // an empty list
@@ -108,14 +108,34 @@ Basic operations:
 			num_nodes--;
 		}
     	return remover;
-    }
+      }
+
+2. removeLast() : Removes the tail node 
+
+        // Removes the last node
+        // Conduct reassignment of the tail 
+        public ListNode<E> removeLast () throws NoSuchElementException {
+    	ListNode<E> remover;
+    	
+    	if (tail == null) {
+    		throw new NoSuchElementException("Can't remove from empty list");
+    	} else {
+    		// the reassignment of tail
+    		remover = tail;
+    		tail = tail.prev;
+    		tail.setNext(head);
+    		head.setPrev(tail);
+    		num_nodes--;
+    	}
+    	return remover;
+        }
 
 
-2. removeAt(int index): Removes node at a particular index 
+3. removeAt(int index): Removes node at a particular index 
 
-      // Remove node at a particular index
-      public ListNode<E> removeAt(int index) throws NoSuchElementException {
-      ListNode<E> remover = head;
+        // Remove node at a particular index
+        public ListNode<E> removeAt(int index) throws NoSuchElementException {
+        ListNode<E> remover = head;
     	
     	if (head == null) { // an empty list
 			throw new NoSuchElementException("Can't remove from empty list");
@@ -146,7 +166,7 @@ Basic operations:
 			}
 		}
     	return remover;
-     }
+       }
 
 
 * Search
