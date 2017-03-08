@@ -79,6 +79,31 @@
 
 3. addAt(int index)
 
+
+                // Add item to k-th position of list
+                public void addToIdx (E item, int k) {
+                	ListNode<E> temp1 = head;
+                	
+                	// traverse through the linkedlist until the right index is found
+                	while (--k != 0) {
+                		temp1 = temp1.next;
+                	}
+                	
+                	// AT this point, specified index is found
+                	// tenp1 is before insertion point, temp2 is insertion point
+                	ListNode<E> temp2 = temp1.next;
+                	
+                	// Creates a new listNode
+                	ListNode<E> newNode = new ListNode<E> (item);
+                	
+                	// Point newNode to temp2
+                	newNode.next = temp2;
+                	
+                	// point temp1 to newNode
+                	temp1.next = newNode;
+                	
+                }
+
 4. addLast(ListNode<E> curr)
 
                 // Add item to end of list.
@@ -157,7 +182,51 @@
 * Search
 1. getNodeAt(int index)
 
-2. whereIs(String string)
+            // Return node in index passed in 
+            public ListNode<E> getNodeAt(TailedLinkedList<E> tailedLinkedList, int position) {
+            	ListNode<E> curr = head; //start off by pointing curr reference to head node
+            	ListNode<E> temp = null;
+            	
+            	int i = 1;
+            	
+            	while (i < position) {
+            		temp = curr;
+            		curr = curr.next;
+            		curr.prev = temp;
+            		i++;
+            	}
+            	
+            	return curr;
+            	
+            }
+
+2. whereIs(String string) 
+
+                    public int containsString(String string) {
+                    	
+                    	int count = 1;
+                    	
+                    	 for (ListNode<E> n = head; n != null; n = n.getNext()) {
+                    		 if ( ((Card) n.getElement()).getName().equals(string) ){
+                    			 return count;
+                    		 }
+                    	 count++;
+                    	 }
+                    	 
+                    	 return -1;
+                    		 
+                    }
+
+3. boolean contains(E item)
+
+                // Return true if list contains item, otherwise return false.
+                public boolean contains(E item) {
+                    for (ListNode<E> n = head; n != null; n = n.getNext())
+                        if (n.getElement().equals(item))
+                            return true;
+
+                    return false;
+                }
 
 * Special 
 1. printList()
