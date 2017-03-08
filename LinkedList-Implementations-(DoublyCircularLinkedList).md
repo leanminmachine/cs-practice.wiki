@@ -173,9 +173,10 @@ Basic operations:
 
 1. getNodeAt(int index) - Returns a node object at the index 
 
-       // getNodeAt(index)
-       // Pre: A linked list has been initialised  
-       // Post: Returns a node object at the index entered
+
+         // getNodeAt(index)
+         // Pre: A linked list has been initialised  
+         // Post: Returns a node object at the index entered
        public ListNode<E> getNodeAt(int index) {
     	ListNode<E> curr = head;
     	
