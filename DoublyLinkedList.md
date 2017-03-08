@@ -1,77 +1,81 @@
 * Basics
 
-    // Data attributes
-    private ListNode<E> head;
-    private ListNode<E> tail;
-    private int num_nodes;
+               // Data attributes
+                private ListNode<E> head;
+                private ListNode<E> tail;
+                private int num_nodes;
 
-    public TailedLinkedList() {
-        this.head = null;
-        this.tail = null;
-        this.num_nodes = 0;
-    }
+                public TailedLinkedList() {
+                    this.head = null;
+                    this.tail = null;
+                    this.num_nodes = 0;
+                }
 
-    // Return true if list is empty; otherwise return false.
-    public boolean isEmpty() {
-        return (num_nodes == 0);
-    }
+                // Return true if list is empty; otherwise return false.
+                public boolean isEmpty() {
+                    return (num_nodes == 0);
+                }
 
-    // Return number of nodes in list.
-    public int size() {
-        return num_nodes;
-    }
+                // Return number of nodes in list.
+                public int size() {
+                    return num_nodes;
+                }
 
-    // Return value in the first node.
-    public E getFirst() throws NoSuchElementException {
-        if (head == null)
-            throw new NoSuchElementException("can't get from an empty list");
-        else
-            return head.getElement();
-    }
+                // Return value in the first node.
+                public E getFirst() throws NoSuchElementException {
+                    if (head == null)
+                        throw new NoSuchElementException("can't get from an empty list");
+                    else
+                        return head.getElement();
+                }
 
-    // Return true if list contains item, otherwise return false.
-    public boolean contains(E item) {
-        for (ListNode<E> n = head; n != null; n = n.getNext())
-            if (n.getElement().equals(item))
-                return true;
+                // Return true if list contains item, otherwise return false.
+                public boolean contains(E item) {
+                    for (ListNode<E> n = head; n != null; n = n.getNext())
+                        if (n.getElement().equals(item))
+                            return true;
 
-        return false;
-    }
+                    return false;
+                }
 
-    // Return reference to first node.
-    public ListNode<E> getHead() {
-        return head;
-    }
 
-    // Return reference to last node of list.
-    public ListNode<E> getTail() {
-        return tail;
-    }
+                // Return reference to first node.
+                public ListNode<E> getHead() {
+                    return head;
+                }
+
+                // Return reference to last node of list.
+                public ListNode<E> getTail() {
+                    return tail;
+                }
+
 
 * Add
 
 1. addFirst
 
-    // Add item to front of list.
-    public void addFirst(E item) {
-        head = new ListNode<E>(item, head);
-        num_nodes++;
-        if (num_nodes == 1) tail = head;
-    }
+                // Add item to front of list.
+                public void addFirst(E item) {
+                    head = new ListNode<E>(item, head);
+                    num_nodes++;
+                    if (num_nodes == 1) tail = head;
+                }
 
 2. addLast
 
-    // Add item to end of list.
-    public void addLast(E item) {
-        if (head != null) {
-            tail.setNext(new ListNode<E>(item));
-            tail = tail.getNext();
-        } else {
-            tail = new ListNode<E>(item);
-            head = tail;
-        }
-        num_nodes++;
-    }
+
+                // Add item to end of list.
+                public void addLast(E item) {
+                    if (head != null) {
+                        tail.setNext(new ListNode<E>(item));
+                        tail = tail.getNext();
+                    } else {
+                        tail = new ListNode<E>(item);
+                        head = tail;
+                    }
+                    num_nodes++;
+                }
+
 
 3. addAt(int index)
 
