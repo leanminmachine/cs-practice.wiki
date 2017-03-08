@@ -161,3 +161,91 @@
 
 * Special 
 1. printList()
+
+                        public void printList () {
+                	
+                	//System.out.println("Contents of " + toString());
+
+                	
+                	ListNode<E> current = head;
+                	
+                	while (current != null && current != tail) {
+                		System.out.print(current.toString() + " ");
+                		current = current.getNext();
+                	}
+                	
+                
+                	System.out.print(tail.toString());
+                        }
+
+2. Split list (using tortoise & hare pointers)
+
+            public TailedLinkedList<E> splitList(TailedLinkedList<E> linkedList) {
+            	
+            	ListNode<E> curr = head;
+            	
+            	ListNode<E> slow = head;
+            	
+            	ListNode<E> fast = head;
+            	
+            	TailedLinkedList<E> newList = new TailedLinkedList<E>();
+            	
+            	if (curr == null || curr.next == null) {
+            		return linkedList;
+            	}
+            	
+            	while (fast != null)  {
+
+            		fast = fast.next;
+            	
+            		if (fast != null && fast.next != null) {
+            			slow = slow.next;
+            			fast = fast.next;
+            		}
+            	}
+            
+            	linkedList.head = head;
+            	linkedList.tail = slow;
+            	newList.head = slow.next; 
+            	linkedList.tail.next = null;
+            	// do i need to set newList.tail?
+            		
+            	return newList;
+            	
+            }
+            
+            public void merge (TailedLinkedList<E> newList) {
+            	ListNode<E> firstNext, firstCurr = head;
+            	ListNode<E> secondNext, secondCurr = newList.head;
+            	// Start at each lists head.
+            	// Curr refers to iterator node 
+            	
+            	while (firstCurr != null && secondCurr != null) {
+            		
+            		// Save next pointers 
+            		firstNext = firstCurr.next;
+            		secondNext = secondCurr.next;
+            		
+            		// point second list node to first list node next and vice versa
+            		firstCurr.setNext(secondCurr);
+            		secondCurr.setNext(firstNext);
+            		secondCurr.setPrevious(firstCurr);
+            		
+            		
+            		if (firstNext == null) {
+
+                		firstCurr.setNext(secondCurr);
+                		secondCurr.setNext(null);
+                		tail = secondCurr;
+                	}
+            		
+            		// update current pointers for the next iteration
+            		firstCurr = firstNext;
+            		secondCurr = secondNext;
+            		
+            		//System.out.println(firstCurr + "firstcurr");
+            		//System.out.println(secondCurr + "secondcurr");
+            		
+
+                	
+            	}
