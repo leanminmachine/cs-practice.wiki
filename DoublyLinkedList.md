@@ -79,15 +79,27 @@
 
 3. addAt(int index)
 
-4. addAfter(ListNode<E> curr)
+4. addLast(ListNode<E> curr)
+
+                // Add item to end of list.
+                public void addLast(E item) {
+                    if (head != null) {
+                        tail.setNext(new ListNode<E>(item));
+                        tail = tail.getNext();
+                    } else {
+                        tail = new ListNode<E>(item);
+                        head = tail;
+                    }
+                    num_nodes++;
+                }
 
 * Remove
 1. removeFirst
 
-    // Remove first node of list.
-    public E removeFirst() throws NoSuchElementException {
-        return removeAfter(null);
-    }
+                // Remove first node of list.
+                public E removeFirst() throws NoSuchElementException {
+                    return removeAfter(null);
+                }
 
 2. removeLast
 
@@ -95,51 +107,51 @@
 
 4. removeAfter(ListNode<E> curr)
 
-    // Remove node after node referenced by current
-    public E removeAfter(ListNode<E> current) throws NoSuchElementException {
-        E temp;
-        if (current != null) {
-            ListNode<E> nextPtr = current.getNext();
-            if (nextPtr != null) {
-                temp = nextPtr.getElement();
-                current.setNext(nextPtr.getNext());
-                num_nodes--;
-                if (nextPtr.getNext() == null) // last node is removed
-                    tail = current;
-                return temp;
-            } else
-                throw new NoSuchElementException("No next node to remove");
-        } else { // if current is null, we want to remove head
-            if (head != null) {
-                temp = head.getElement();
-                head = head.getNext();
-                num_nodes--;
-                if (head == null)
-                    tail = null;
-                return temp;
-            } else
-                throw new NoSuchElementException("No next node to remove");
-        }
-    }
+                // Remove node after node referenced by current
+                public E removeAfter(ListNode<E> current) throws NoSuchElementException {
+                    E temp;
+                    if (current != null) {
+                        ListNode<E> nextPtr = current.getNext();
+                        if (nextPtr != null) {
+                            temp = nextPtr.getElement();
+                            current.setNext(nextPtr.getNext());
+                            num_nodes--;
+                            if (nextPtr.getNext() == null) // last node is removed
+                                tail = current;
+                            return temp;
+                        } else
+                            throw new NoSuchElementException("No next node to remove");
+                    } else { // if current is null, we want to remove head
+                        if (head != null) {
+                            temp = head.getElement();
+                            head = head.getNext();
+                            num_nodes--;
+                            if (head == null)
+                                tail = null;
+                            return temp;
+                        } else
+                            throw new NoSuchElementException("No next node to remove");
+                    }
+                }
 
 5. remove(ListNode<E> curr)
-   // Remove item from list
-    public E remove(E item) throws NoSuchElementException {
-        ListNode<E> current = head;
-        if (current == null) {
-            throw new NoSuchElementException("No node to remove");
-        }
-        if (current.getElement().equals(item)) {
-            return removeAfter(null);
-        }
-        while (current.getNext().getElement() != null) {
-            if (current.getNext().getElement().equals(item)) {
-                return removeAfter(current);
-            }
-            current = current.getNext();
-        }
-        throw new NoSuchElementException("No node to remove");
-    }
+                // Remove item from list
+                public E remove(E item) throws NoSuchElementException {
+                    ListNode<E> current = head;
+                    if (current == null) {
+                        throw new NoSuchElementException("No node to remove");
+                    }
+                    if (current.getElement().equals(item)) {
+                        return removeAfter(null);
+                    }
+                    while (current.getNext().getElement() != null) {
+                        if (current.getNext().getElement().equals(item)) {
+                            return removeAfter(current);
+                        }
+                        current = current.getNext();
+                    }
+                    throw new NoSuchElementException("No node to remove");
+                }
 
 * Search
 1. getNodeAt(int index)
