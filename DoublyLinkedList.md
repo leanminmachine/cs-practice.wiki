@@ -135,6 +135,7 @@
                 }
 
 5. remove(ListNode<E> curr)
+
                 // Remove item from list
                 public E remove(E item) throws NoSuchElementException {
                     ListNode<E> current = head;
