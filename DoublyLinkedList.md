@@ -318,3 +318,37 @@
 
                 	
             	}
+
+
+3. pairWiseSwap. For example, if the linked list is 1->2->3->4->5 then the function should change it to 2->1->4->3->5, and if the linked list is 1->2->3->4->5->6 then the function should change it to 2->1->4->3->6->5. 
+
+	    public void pairWiseSwap() {
+	        ListNode<E> temp = head;
+	 
+	        /* Traverse only till there are atleast 2 nodes left */
+	        while (temp != null && temp.next != null) {
+	 
+	            /* Swap the data */
+	            E k = temp.element;
+	            temp.element = temp.next.element;
+	            temp.next.element = k;
+	            temp = temp.next.next;
+	         }
+	    }
+
+4. clone (deep clone)
+
+	    // Creates a copy
+	    public TailedLinkedList<E> copy(TailedLinkedList<E> original) {
+	    	
+	    	TailedLinkedList<E> newList = new TailedLinkedList<E>();
+	    	ListNode<E> curr = head;
+	    	
+	    	while (curr != null) {
+	    		ListNode<E> newNode = new ListNode<E> (curr.getElement());
+	    		newList.addLast(newNode);
+	    		curr = curr.next;
+	    	}
+	    	
+		return newList;
+	    }
