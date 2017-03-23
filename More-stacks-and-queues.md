@@ -74,3 +74,66 @@ public class SortBigArray {
             }
         }
           
+
+        // sorted & output array can be read in automatically using a scanner
+        // sentinel can also be added automatically
+        int[] sorted = { 1, 2, 3, 4, 5, 6, 100 }, // add a sentinel add the back (must be larger than last element)
+               output = { 1, 5, 4, 6, 2, 3 };
+        int sortedIndex = 0, outputIndex = 0;
+        StringBuilder orderStr = new StringBuilder();
+        LinkedList <Integer> stack = new LinkedList <Integer> ();
+
+        while(outputIndex != output.length) {
+            if(output[outputIndex] >= sorted[sortedIndex]) {
+                stack.push(sorted[sortedIndex]);
+                orderStr.append('S');
+                sortedIndex++;
+            }
+            else if(output[outputIndex] < sorted[sortedIndex]) {
+                int popped = stack.pop();
+                orderStr.append('X');
+
+                if(popped != output[outputIndex]) {
+                    orderStr = orderStr.delete(0, orderStr.length()); // return ""
+                    break;
+                }
+                outputIndex++;
+            }
+        }
+
+        System.out.println(orderStr);
+
+
+
+Consider an empty stack of integers.Let the numbers 1,2,3,4,5,6 be pushed on to this stack only in the order they appeared from left to right.Let S indicates a push and X indicate a pop operation.Can they be permuted into the order 325641(output) and order 154623?(if a permutation is possible give the order of operations.
+
+For example, to obtain the output 654321, the order string is 
+SSSSSSXXXXXX
+
+        // sorted & output array can be read in automatically using a scanner
+        // sentinel can also be added automatically
+        int[] sorted = { 1, 2, 3, 4, 5, 6, 100 }, // add a sentinel add the back (must be larger than last element)
+               output = { 1, 5, 4, 6, 2, 3 };
+        int sortedIndex = 0, outputIndex = 0;
+        StringBuilder orderStr = new StringBuilder();
+        LinkedList <Integer> stack = new LinkedList <Integer> ();
+
+        while(outputIndex != output.length) {
+            if(output[outputIndex] >= sorted[sortedIndex]) {
+                stack.push(sorted[sortedIndex]);
+                orderStr.append('S');
+                sortedIndex++;
+            }
+            else if(output[outputIndex] < sorted[sortedIndex]) {
+                int popped = stack.pop();
+                orderStr.append('X');
+
+                if(popped != output[outputIndex]) {
+                    orderStr = orderStr.delete(0, orderStr.length()); // return ""
+                    break;
+                }
+                outputIndex++;
+            }
+        }
+
+        System.out.println(orderStr);
