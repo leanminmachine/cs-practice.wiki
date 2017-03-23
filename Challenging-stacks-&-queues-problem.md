@@ -46,3 +46,71 @@ Algorithm to detect stock span
         return stockSpanList;
     }
     }
+
+
+Text Editor
+> Multi-Stack Implementation
+> Maintain a stack representing string .
+> For a type 1 query, perform a simple push on the stack.
+> For a type 2 query, simply pop the top  characters of the stack and store the popped string.
+> For a type 3 query, get the  character by indexing it into the stack.
+> For a type 4 query, maintain another stack of queries and get the top of that stack (i.e., the value of the last query). If that query was of type 1, perform a type 2 query on the main stack, otherwise, perform a type 1 query on the main stack.
+
+
+    public class Solution {
+    private static String current;
+    private static Deque<String> stack;
+    
+    public Solution() {
+        current = "";
+        stack = new ArrayDeque<String>();
+        stack.push(current);
+    }
+    
+    private void append(String w) {
+        current += w;
+        stack.push(current);
+    }
+    
+    private void delete(int k) {
+        current = current.substring(0, current.length() - k);
+        stack.push(current);
+    }
+
+    private void print(int k) {
+        System.out.println(current.charAt(k - 1));
+    }
+    
+    private void undo() {
+        stack.pop();
+        current = stack.peek();
+    }
+    
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+        int n = scan.nextInt();
+        Solution solution = new Solution();
+        
+        for(int i = 0; i < n; i++) {
+            int q = scan.nextInt();
+            switch(q) {
+                case 1:
+                    solution.append(scan.next());
+                    break;
+                case 2:
+                    solution.delete(scan.nextInt());
+                    break;
+                case 3:
+                    solution.print(scan.nextInt());
+                    break;
+                case 4:
+                    solution.undo();
+                    break;
+                default:
+                    System.err.println("Invalid operation: " + q);
+                    break;
+            }
+        }
+        scan.close();
+    }
+    }
